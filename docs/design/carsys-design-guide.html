@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CarSys Design Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: the showroom opens the page; below it, a section list sits beside one column of live examples. */
+:root{color-scheme:dark;--page:#0e1011;--panel:#1d1f20;--asphalt:#30363a;--light:#f4f1ea;--sand:#e3ded2;--signal:#ffc928;--ink:#171717;--soft:#d3cec3;--muted:#56524b;--line:#55585a;--road:#eeeae0;--late:#913710;--due:#715500;--decided:#59645c;--sans:Archivo,Arial,sans-serif;--mono:"JetBrains Mono",Consolas,monospace}
+body{margin:0}*{box-sizing:border-box}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--page);color:var(--light);font:16px/1.55 var(--sans)}
+button,input,select{font:inherit}button{cursor:pointer}a{color:var(--signal)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--ink)}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}p{max-width:66ch}
+.in{max-width:1240px;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:14px}
+.logo{font-size:24px;font-weight:800;font-stretch:118%;letter-spacing:-.03em}
+.stage{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 58% 64% at 50% 48%,#69655c 0%,#34332f 46%,#151616 100%)}
+.lamp{height:5px;margin:0 22%;border-radius:0 0 4px 4px;background:#fff6df;box-shadow:0 0 34px 10px rgba(255,226,164,.5)}
+.word{margin:26px 0 0;max-width:none;color:#918b7f;font-size:min(16cqi,15rem);line-height:.8;font-weight:800;font-stretch:125%;letter-spacing:-.055em;text-align:center;white-space:nowrap}
+.car{position:relative;width:min(52%,620px);margin:-4cqi auto 58px}.car svg{position:relative}.platform{position:absolute;left:-2%;right:-2%;bottom:-13%;height:46%;border:2px solid #c0a65e;border-radius:50%;background:#191918;box-shadow:0 0 0 12px #242321,0 0 0 13px #6d613d,0 0 60px 14px rgba(255,201,40,.28)}
+.intro{padding-block:34px 10px;display:grid;gap:12px}.intro h1{font-size:clamp(36px,5vw,60px);line-height:1;font-weight:800;font-stretch:112%;letter-spacing:-.05em}.intro p{font-size:18px}
+.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:52px;padding-block:38px 70px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px);align-self:start}.toc a{display:block;min-height:40px;padding:8px 0;color:var(--light);text-decoration:none}.toc a:hover{color:var(--signal)}
+main{display:grid;gap:68px;min-width:0}main>section{display:grid;gap:20px;min-width:0;scroll-margin-top:20px}
+h2{font-size:34px;line-height:1.05;font-weight:750;font-stretch:108%;letter-spacing:-.045em}h3{font-size:20px;line-height:1.2;font-weight:700}
+.tag{display:inline-block;width:fit-content;padding:3px 10px;border-radius:22px;font-size:14px;font-weight:700;line-height:1.5}.tag.yes{background:var(--light);color:var(--ink)}.tag.maybe{border:1px dashed var(--soft);color:var(--soft)}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+ul{margin:0;padding-left:20px;display:grid;gap:8px;max-width:70ch}
+.rules{list-style:none;padding:0;max-width:none;gap:0}.rules li{display:grid;grid-template-columns:minmax(150px,.8fr) 2fr;gap:8px 28px;padding:14px 0;border-top:1px solid var(--line)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:12px}
+.swatch{min-height:146px;padding:14px;border:1px solid var(--line);border-radius:10px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.swatch strong{display:block;font-size:18px;line-height:1.2}.swatch code{font-size:14px}
+.box{min-width:0;padding:24px;border-radius:18px;background:var(--panel);display:grid;gap:18px}
+.type{display:grid;gap:22px}.type>div{display:grid;gap:5px;min-width:0;overflow:hidden}.type small{font-size:14px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.btn{min-height:50px;padding:0 18px;border:0;border-radius:10px;background:var(--signal);color:var(--ink);font-weight:750}.btn.two{min-height:46px;border:2px solid var(--ink);background:var(--light);font-weight:650}.pill{min-height:48px;padding:0 18px;border:2px solid var(--signal);border-radius:24px;background:var(--panel);color:var(--light);font-weight:700}.pill[aria-pressed=true]{background:var(--signal);color:var(--ink)}
+.card{padding:22px;border-radius:16px;background:var(--light);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.42);display:grid;gap:14px}.card h3{font-size:27px;line-height:1.05;font-weight:750;letter-spacing:-.035em}.card .quiet{color:var(--muted)}
+.lot{min-width:0;padding:24px;border-radius:18px;background-color:var(--asphalt);background-image:radial-gradient(ellipse 72% 78% at 50% 0%,rgba(255,229,171,.34),rgba(255,229,171,0)),radial-gradient(#444b50 1px,transparent 1px),radial-gradient(#24292c 1px,transparent 1px);background-position:0 0,0 0,5px 7px;background-size:auto,11px 11px,13px 13px;display:grid;gap:18px}
+.bays{display:flex;flex-wrap:wrap;border-top:4px solid var(--signal);border-right:3px solid var(--road)}
+.bay{flex:1 1 92px;min-height:192px;padding:11px 2px 6px;border:0;border-left:3px solid var(--road);border-radius:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:14px;line-height:1.2;font-weight:650;font-stretch:75%}.bay span span{display:block;min-height:17px}.bay.late{background:var(--late)}.bay.due{background:var(--due)}.bay.decided{background:var(--decided)}.bay[aria-pressed=true]{background:var(--signal);color:var(--ink)}
+.steps{list-style:none;padding:0;max-width:none;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(118px,100%),1fr));border-top:5px dashed var(--signal)}.steps li{min-height:84px;padding:10px;border-left:3px solid var(--road);border-bottom:1px solid #8b9091;background:#24292c;font-size:18px;font-weight:700;font-stretch:78%}.steps .past{background:#50575b}.steps [aria-current]{background:var(--signal);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px}.tile{padding:24px;border-radius:18px;background:var(--panel);display:grid;align-content:space-between;gap:14px}.tile.sand{background:var(--sand);color:var(--ink)}.tile.yellow{background:var(--signal);color:var(--ink)}.tile strong{font-size:clamp(34px,4vw,46px);line-height:1;font-weight:750;font-stretch:78%;letter-spacing:-.035em}
+.scroll{overflow-x:auto}table{width:100%;min-width:620px;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-bottom:1px solid var(--line)}
+code,pre{font-family:var(--mono)}code{font-size:.88em;overflow-wrap:anywhere}pre{margin:0;padding:0 18px 18px;overflow:auto;font-size:14px;line-height:1.65}pre code{font-size:inherit;white-space:pre;overflow-wrap:normal}
+.code{border-radius:10px;background:#08090a;min-width:0}.code header{padding:8px 8px 8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.copy{min-height:44px;padding:0 16px;border:1px solid #77746c;border-radius:22px;background:var(--panel);color:var(--light);font-weight:600}
+.field{display:grid;gap:6px;max-width:420px;font-weight:650}.field input{width:100%;min-height:48px;padding:0 14px;border:2px solid #918b7f;border-radius:10px;background:var(--page);color:var(--light);font-size:16px;font-weight:400}
+.rings{display:flex;flex-wrap:wrap;gap:34px;padding:26px;border-radius:16px;background:var(--light);color:var(--ink)}.rings>div{display:grid;gap:18px}.ring{width:170px;min-height:50px;border-radius:10px;background:var(--signal);display:grid;place-items:center;font-weight:750}.ring.h{outline:3px solid #fff;outline-offset:3px}.ring.fix{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:24px}.toc{position:static;columns:2}.toc a{break-inside:avoid}.car{width:78%}main{gap:54px}h2{font-size:30px}.rules li{grid-template-columns:1fr}.box,.lot{padding:18px}}
+</style>
+</head>
+<body>
+
+<header class="in top"><strong class="logo">CarSys</strong><a href="https://claude.ai/artifact/BfV5J3aMNRcdwSgNYsHG6o#play-LotShowroom">Open approved mock H</a></header>
+<div class="stage" aria-hidden="true"><div class="lamp"></div><p class="word">EVEREST</p><div class="car"><div class="platform"></div><svg aria-hidden="true" viewBox="0 -24 640 250" width="100%" style="display: block; overflow: visible">
+<defs>
+<linearGradient id="carShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.55"></stop><stop offset="0.3" stop-color="#ffffff" stop-opacity="0.16"></stop><stop offset="0.46" stop-color="#ffffff" stop-opacity="0.3"></stop><stop offset="0.52" stop-color="#000000" stop-opacity="0.06"></stop><stop offset="0.82" stop-color="#000000" stop-opacity="0.42"></stop><stop offset="1" stop-color="#000000" stop-opacity="0.66"></stop></linearGradient>
+<linearGradient id="carEnds" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000000" stop-opacity="0.4"></stop><stop offset="0.14" stop-color="#000000" stop-opacity="0"></stop><stop offset="0.8" stop-color="#ffffff" stop-opacity="0"></stop><stop offset="0.91" stop-color="#ffffff" stop-opacity="0.22"></stop><stop offset="1" stop-color="#000000" stop-opacity="0.3"></stop></linearGradient>
+<linearGradient id="carGlass" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#7f93a3"></stop><stop offset="0.4" stop-color="#2b3945"></stop><stop offset="1" stop-color="#0c1318"></stop></linearGradient>
+<linearGradient id="carRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8fa"></stop><stop offset="0.5" stop-color="#9aa5af"></stop><stop offset="1" stop-color="#58636d"></stop></linearGradient>
+<radialGradient id="carGround"><stop offset="0" stop-color="#000000" stop-opacity="0.62"></stop><stop offset="0.6" stop-color="#000000" stop-opacity="0.26"></stop><stop offset="1" stop-color="#000000" stop-opacity="0"></stop></radialGradient>
+</defs>
+<ellipse cx="322" cy="205" rx="316" ry="17" fill="url(#carGround)"></ellipse>
+<rect x="84" y="126" width="466" height="58" rx="12" fill="#0b0e11"></rect>
+<path d="M42 158 L40 92 Q40 78 48 70 L58 16 Q63 -4 84 -7 L338 -10 Q364 -10 382 4 L440 64 Q528 66 576 76 Q598 82 602 102 L606 158 Q606 172 594 174 L546 174 A51 51 0 0 0 444 174 L201 174 A51 51 0 0 0 99 174 L54 174 Q42 172 42 158 Z" fill="#df6428"></path>
+<path d="M42 158 L40 92 Q40 78 48 70 L58 16 Q63 -4 84 -7 L338 -10 Q364 -10 382 4 L440 64 Q528 66 576 76 Q598 82 602 102 L606 158 Q606 172 594 174 L546 174 A51 51 0 0 0 444 174 L201 174 A51 51 0 0 0 99 174 L54 174 Q42 172 42 158 Z" fill="url(#carShade)"></path>
+<path d="M42 158 L40 92 Q40 78 48 70 L58 16 Q63 -4 84 -7 L338 -10 Q364 -10 382 4 L440 64 Q528 66 576 76 Q598 82 602 102 L606 158 Q606 172 594 174 L546 174 A51 51 0 0 0 444 174 L201 174 A51 51 0 0 0 99 174 L54 174 Q42 172 42 158 Z" fill="url(#carEnds)"></path>
+<path d="M100 -8 L110 -16 L308 -18 L320 -10" fill="none" stroke="#15191d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M84 -4 L336 -7 Q360 -7 378 6" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.5" stroke-linecap="round"></path>
+<path d="M76 16 Q79 6 90 5 L176 2 L176 62 L64 64 Z M186 2 L282 0 L282 60 L186 62 Z M292 0 L336 0 Q356 1 368 12 L416 59 L292 60 Z" fill="url(#carGlass)" stroke="#0a0e12" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M110 4 L146 3 L110 63 L78 64 Z M214 1 L244 1 L214 61 L190 62 Z M316 0 L342 0 L318 59 L296 60 Z" fill="#ffffff" fill-opacity="0.17"></path>
+<path d="M58 80 Q240 72 436 73 Q520 75 558 82" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"></path>
+<path d="M208 146 Q320 154 436 143" fill="none" stroke="#000000" stroke-opacity="0.26" stroke-width="3" stroke-linecap="round"></path>
+<path d="M181 66 L181 162 M287 64 L287 164 M424 68 Q414 118 434 148" fill="none" stroke="#000000" stroke-opacity="0.48" stroke-width="1.8"></path>
+<path d="M200 91 H224 M304 90 H328" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round"></path>
+<path d="M201 174 L206 162 L438 162 L444 174 Z M36 154 L94 154 L99 174 L54 174 Q39 172 36 154 Z M548 154 L606 154 Q606 172 594 174 L546 174 Z" fill="#15191d"></path>
+<path d="M99 174 A51 51 0 0 1 201 174 M444 174 A51 51 0 0 1 546 174" fill="none" stroke="#15191d" stroke-width="9"></path>
+<path d="M398 49 L419 47 Q429 50 426 67 L402 67 Z" fill="#df6428" stroke="#0a0e12" stroke-width="2"></path>
+<path d="M558 82 Q590 88 598 105 L568 101 Z" fill="#f7fbff" stroke="#3a4650" stroke-width="2"></path>
+<path d="M40 86 L50 74 L54 112 L40 114 Z" fill="#d3222f" stroke="#68101a" stroke-width="2"></path>
+<g transform="translate(150 171)">
+<circle r="38" fill="#0c0f12"></circle>
+<circle r="35" fill="none" stroke="#333b42" stroke-width="2"></circle>
+<circle r="27" fill="#20272d"></circle>
+<path d="M0 0L-3.2 -24.8M0 0L3.2 -24.8M0 0L22.6 -10.7M0 0L24.6 -4.6M0 0L17.2 18.1M0 0L11.9 22.0M0 0L-11.9 22.0M0 0L-17.2 18.1M0 0L-24.6 -4.6M0 0L-22.6 -10.7" fill="none" stroke="url(#carRim)" stroke-width="4.6" stroke-linecap="round"></path>
+<circle r="26" fill="none" stroke="url(#carRim)" stroke-width="3.5"></circle>
+<circle r="6" fill="#dce2e7" stroke="#48525a" stroke-width="2"></circle>
+</g><g transform="translate(495 171)">
+<circle r="38" fill="#0c0f12"></circle>
+<circle r="35" fill="none" stroke="#333b42" stroke-width="2"></circle>
+<circle r="27" fill="#20272d"></circle>
+<path d="M0 0L-3.2 -24.8M0 0L3.2 -24.8M0 0L22.6 -10.7M0 0L24.6 -4.6M0 0L17.2 18.1M0 0L11.9 22.0M0 0L-11.9 22.0M0 0L-17.2 18.1M0 0L-24.6 -4.6M0 0L-22.6 -10.7" fill="none" stroke="url(#carRim)" stroke-width="4.6" stroke-linecap="round"></path>
+<circle r="26" fill="none" stroke="url(#carRim)" stroke-width="3.5"></circle>
+<circle r="6" fill="#dce2e7" stroke="#48525a" stroke-width="2"></circle>
+</g>
+</svg></div></div>
+
+<div class="in intro">
+<h1>CarSys Design Guide</h1>
+<p>Use this guide to give every CarSys page the same look as approved mock H: a lit lot for finding cars and a showroom for focusing on one.</p>
+<p><span class="tag yes">Approved</span> comes directly from H. <span class="tag maybe">Proposed</span> is a suggestion for something H doesn't show. Review it before building.</p>
+</div>
+
+<div class="in layout">
+<nav class="toc" aria-label="Guide sections"><a href="#principles">Main ideas</a><a href="#color">Colors</a><a href="#type">Text</a><a href="#space">Shape and space</a><a href="#light">Lighting</a><a href="#components">Components</a><a href="#screens">Approved screens</a><a href="#other">Other pages</a><a href="#access">Accessibility</a><a href="#apply">Use it in CarSys</a></nav>
+
+<main>
+<section id="principles">
+<div class="head"><h2>Main ideas</h2><span class="tag yes">Approved</span></div>
+<ul class="rules">
+<li><strong>The car comes first</strong><span>On the lot, cars show where the work is. On a vehicle page, one car is the main focus.</span></li>
+<li><strong>Show what needs action</strong><span>Late cars, cars due today and open decisions stand out. Cars on schedule stay quiet.</span></li>
+<li><strong>Save yellow for what matters</strong><span>Use it for the main button, selected item, current stage, road markings and one key number. Don't use it for warnings.</span></li>
+<li><strong>Make it feel like a real lot</strong><span>Use asphalt, parking lines and overhead lights where they help explain the page. Don't use them as random decoration.</span></li>
+<li><strong>Keep one product feel</strong><span>The lot and showroom share the same font, colors, lights and buttons.</span></li>
+</ul>
+</section>
+
+<section id="color">
+<div class="head"><h2>Colors</h2><span class="tag yes">Approved</span></div>
+<p>Select a color to copy its code. Choose colors by their job so each one keeps the same meaning across CarSys.</p>
+<div class="swatches" id="swatches"></div>
+<h3>Text contrast</h3>
+<p>Normal text needs a contrast of at least 4.5:1. These approved pairs all pass.</p>
+<div class="scroll"><table><thead><tr><th>Text</th><th>Background</th><th>Contrast</th></tr></thead><tbody>
+<tr><td>Warm white</td><td>Page black</td><td>16.9:1</td></tr><tr><td>Soft text</td><td>Panel</td><td>10.5:1</td></tr><tr><td>Warm white</td><td>Asphalt</td><td>10.9:1</td></tr><tr><td>Ink</td><td>Signal yellow</td><td>11.6:1</td></tr><tr><td>Muted ink</td><td>Warm white</td><td>6.9:1</td></tr><tr><td>White</td><td>Late</td><td>7.6:1</td></tr><tr><td>White</td><td>Due today</td><td>7.0:1</td></tr><tr><td>White</td><td>Decided</td><td>6.2:1</td></tr>
+</tbody></table></div>
+<p>On asphalt, the contrast is measured against its base color. Check it again wherever text sits under bright lighting.</p>
+</section>
+
+<section id="type">
+<div class="head"><h2>Text</h2><span class="tag yes">Approved</span></div>
+<p>Use Archivo everywhere. Change its width to match the job: narrow for lot signs, normal for reading and wide for page titles and model names.</p>
+<div class="box type">
+<div><span style="font-size:clamp(48px,9vw,104px);line-height:.9;font-weight:800;font-stretch:125%;letter-spacing:-.055em">FORTUNER</span><small>Model name: up to 252px, weight 800, width 125%, letter spacing -0.055em. Decoration only.</small></div>
+<div><span style="font-size:clamp(34px,3.6vw,52px);line-height:1;font-weight:800;font-stretch:112%;letter-spacing:-.05em">22 cars, 5 past target</span><small>Lot title: 34 to 52px, weight 800, width 112%</small></div>
+<div><span style="font-size:27px;line-height:1.05;font-weight:750;letter-spacing:-.035em">Review the price</span><small>Decision title: 26 or 27px, weight 750, normal width</small></div>
+<div><span style="font-size:22px;line-height:1.1;font-weight:700;font-stretch:78%">Preparation</span><small>Stage sign: 22px, weight 700, width 78%. Car names in bays: 14px, weight 650, width 75%</small></div>
+<div><span style="font-size:46px;line-height:1;font-weight:750;font-stretch:78%;letter-spacing:-.035em">₱1,180,000</span><small>Price or key number: 46px, weight 750, width 78%</small></div>
+<div><span style="font-size:20px;font-weight:700">Test drives today</span><small>Panel title: 20px, weight 700, normal width</small></div>
+<div><span style="font-size:15px;line-height:1.45">Available for 82 days, 22 days past target.</span><small>Main text: 15px, weight 400, line height 1.45. Lot subtitle: 16px. Role and branch: 13px</small></div>
+</div>
+<ul><li>Use sentence case. Only the large decorative model name uses all capitals.</li><li>Lead with the action, such as “Review the price”, then explain why.</li><li>Write peso amounts without centavos, such as ₱1,180,000. Say “1 day” and “2 days”.</li></ul>
+</section>
+
+<section id="space">
+<div class="head"><h2>Shape and space</h2><span class="tag yes">Approved</span></div>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Corners</th><th>Size and space</th></tr></thead><tbody>
+<tr><td>Parking bay</td><td>Square</td><td>192px tall, at least 60px wide</td></tr>
+<tr><td>Main and second buttons</td><td>10px</td><td>50px and 46px tall</td></tr>
+<tr><td>Menu items and Back</td><td>22px</td><td>At least 44px tall</td></tr>
+<tr><td>Filter</td><td>24px</td><td>At least 48px tall</td></tr>
+<tr><td>Decision card</td><td>16px</td><td>20 or 22px inside, 14px between items</td></tr>
+<tr><td>Information panel</td><td>18px</td><td>24px inside, 14px between panels</td></tr>
+<tr><td>Page edge</td><td>None</td><td>28px on both sides</td></tr>
+</tbody></table></div>
+<p>Only floating items, such as decision cards and the Undo message, get a deep shadow. Information panels stay flat. Parking lines stay square so the lot looks painted on the ground.</p>
+</section>
+
+<section id="light">
+<div class="head"><h2>Lighting</h2><span class="tag yes">Approved</span></div>
+<ul class="rules">
+<li><strong>Overhead light</strong><span>A 5px warm-white strip with a soft glow. It takes up 56% of the showroom, 72% of the lot and 64% of the side panel.</span></li>
+<li><strong>Lot light</strong><span>A warm glow from the top, over two layers of fine dots on asphalt.</span></li>
+<li><strong>Showroom light</strong><span>A warm gray glow in the center fades to near black. Place the car where it's brightest.</span></li>
+<li><strong>Platform</strong><span>Use a dark oval with a gold edge, a dark outer ring and a soft yellow glow. Center the car on it.</span></li>
+<li><strong>Layer order</strong><span>From back to front: background, model name, platform, car, then the decision card.</span></li>
+</ul>
+<p>Use this lighting only on the lot and showroom. H's panels use flat colors. H also has no entrance animation, so the car always starts in the right place.</p>
+</section>
+
+<section id="components">
+<div class="head"><h2>Components</h2><span class="tag yes">Approved</span></div>
+
+<h3>Parking bays</h3>
+<p>Select a bay to see its yellow selected state. Text always explains the status, so color isn't the only clue.</p>
+<div class="lot"><div style="display:flex;justify-content:space-between;font-size:22px;font-weight:700;font-stretch:78%"><span>Example bay states</span><span>5</span></div><div class="bays" id="bays"><button type="button" class="bay " aria-pressed="false" aria-label="Civic, on schedule"><svg aria-hidden="true" width="60" height="124" viewBox="0 0 72 144" style="overflow: visible">
+<rect x="12" y="9" width="58" height="136" rx="20" fill="#000000" fill-opacity="0.45"></rect>
+<rect x="5" y="27" width="62" height="23" rx="6" fill="#111619"></rect><rect x="5" y="96" width="62" height="23" rx="6" fill="#111619"></rect>
+<path d="M18 5 Q36 -2 54 5 Q63 10 63 27 L63 120 Q63 136 53 139 Q36 144 19 139 Q9 136 9 120 L9 27 Q9 10 18 5 Z" fill="#e8edef" stroke="#11171b" stroke-opacity="0.65" stroke-width="1.5"></path>
+<path d="M13 23 Q14 11 22 8 L18 45 L18 126 Q13 119 13 108 Z" fill="#ffffff" fill-opacity="0.32"></path><path d="M54 10 Q61 18 60 34 L60 118 Q58 130 53 133 L55 101 L55 45 Z" fill="#000000" fill-opacity="0.22"></path>
+<path d="M22 14 L25 37 M50 14 L47 37" fill="none" stroke="#000000" stroke-opacity="0.3" stroke-width="1.5"></path>
+<path d="M14 49 Q36 34 58 49 L53 65 Q36 58 19 65 Z" fill="#17242d"></path><path d="M19 47 Q27 42 35 42 L28 60 L21 62 Z" fill="#ffffff" fill-opacity="0.25"></path>
+
+
+<path d="M19 121 Q36 126 53 121 L57 130 Q36 137 15 130 Z" fill="#17242d"></path>
+<path d="M13 53 L17 68 L17 103 L12 109 Z M59 53 L55 68 L55 103 L60 109 Z" fill="#17242d"></path>
+<path d="M9 54 L2 57 L2 62 L9 61 Z M63 54 L70 57 L70 62 L63 61 Z" fill="#e8edef" stroke="#11171b"></path>
+<path d="M15 10 L23 6 L20 13 Z M57 10 L49 6 L52 13 Z" fill="#ffffff"></path><path d="M13 130 L22 137 L17 138 Z M59 130 L50 137 L55 138 Z" fill="#d51f31"></path>
+</svg><span>Civic<span></span></span></button><button type="button" class="bay late" aria-pressed="false" aria-label="Everest, 22 d late"><svg aria-hidden="true" width="60" height="124" viewBox="0 0 72 144" style="overflow: visible">
+<rect x="12" y="9" width="58" height="136" rx="20" fill="#000000" fill-opacity="0.45"></rect>
+<rect x="5" y="27" width="62" height="23" rx="6" fill="#111619"></rect><rect x="5" y="96" width="62" height="23" rx="6" fill="#111619"></rect>
+<path d="M18 5 Q36 -2 54 5 Q63 10 63 27 L63 120 Q63 136 53 139 Q36 144 19 139 Q9 136 9 120 L9 27 Q9 10 18 5 Z" fill="#df6428" stroke="#11171b" stroke-opacity="0.65" stroke-width="1.5"></path>
+<path d="M13 23 Q14 11 22 8 L18 45 L18 126 Q13 119 13 108 Z" fill="#ffffff" fill-opacity="0.32"></path><path d="M54 10 Q61 18 60 34 L60 118 Q58 130 53 133 L55 101 L55 45 Z" fill="#000000" fill-opacity="0.22"></path>
+<path d="M22 14 L25 37 M50 14 L47 37" fill="none" stroke="#000000" stroke-opacity="0.3" stroke-width="1.5"></path>
+<path d="M14 49 Q36 34 58 49 L53 65 Q36 58 19 65 Z" fill="#17242d"></path><path d="M19 47 Q27 42 35 42 L28 60 L21 62 Z" fill="#ffffff" fill-opacity="0.25"></path>
+
+
+<path d="M19 121 Q36 126 53 121 L57 130 Q36 137 15 130 Z" fill="#17242d"></path>
+<path d="M13 53 L17 68 L17 103 L12 109 Z M59 53 L55 68 L55 103 L60 109 Z" fill="#17242d"></path>
+<path d="M9 54 L2 57 L2 62 L9 61 Z M63 54 L70 57 L70 62 L63 61 Z" fill="#df6428" stroke="#11171b"></path>
+<path d="M15 10 L23 6 L20 13 Z M57 10 L49 6 L52 13 Z" fill="#ffffff"></path><path d="M13 130 L22 137 L17 138 Z M59 130 L50 137 L55 138 Z" fill="#d51f31"></path>
+</svg><span>Everest<span>22 d late</span></span></button><button type="button" class="bay due" aria-pressed="false" aria-label="Montero, Due 5 PM"><svg aria-hidden="true" width="60" height="124" viewBox="0 0 72 144" style="overflow: visible">
+<rect x="12" y="9" width="58" height="136" rx="20" fill="#000000" fill-opacity="0.45"></rect>
+<rect x="5" y="27" width="62" height="23" rx="6" fill="#111619"></rect><rect x="5" y="96" width="62" height="23" rx="6" fill="#111619"></rect>
+<path d="M18 5 Q36 -2 54 5 Q63 10 63 27 L63 120 Q63 136 53 139 Q36 144 19 139 Q9 136 9 120 L9 27 Q9 10 18 5 Z" fill="#e8edef" stroke="#11171b" stroke-opacity="0.65" stroke-width="1.5"></path>
+<path d="M13 23 Q14 11 22 8 L18 45 L18 126 Q13 119 13 108 Z" fill="#ffffff" fill-opacity="0.32"></path><path d="M54 10 Q61 18 60 34 L60 118 Q58 130 53 133 L55 101 L55 45 Z" fill="#000000" fill-opacity="0.22"></path>
+<path d="M22 14 L25 37 M50 14 L47 37" fill="none" stroke="#000000" stroke-opacity="0.3" stroke-width="1.5"></path>
+<path d="M14 49 Q36 34 58 49 L53 65 Q36 58 19 65 Z" fill="#17242d"></path><path d="M19 47 Q27 42 35 42 L28 60 L21 62 Z" fill="#ffffff" fill-opacity="0.25"></path>
+
+
+<path d="M19 121 Q36 126 53 121 L57 130 Q36 137 15 130 Z" fill="#17242d"></path>
+<path d="M13 53 L17 68 L17 103 L12 109 Z M59 53 L55 68 L55 103 L60 109 Z" fill="#17242d"></path>
+<path d="M9 54 L2 57 L2 62 L9 61 Z M63 54 L70 57 L70 62 L63 61 Z" fill="#e8edef" stroke="#11171b"></path>
+<path d="M15 10 L23 6 L20 13 Z M57 10 L49 6 L52 13 Z" fill="#ffffff"></path><path d="M13 130 L22 137 L17 138 Z M59 130 L50 137 L55 138 Z" fill="#d51f31"></path>
+</svg><span>Montero<span>Due 5 PM</span></span></button><button type="button" class="bay decided" aria-pressed="false" aria-label="Fortuner, Decided"><svg aria-hidden="true" width="60" height="124" viewBox="0 0 72 144" style="overflow: visible">
+<rect x="12" y="9" width="58" height="136" rx="20" fill="#000000" fill-opacity="0.45"></rect>
+<rect x="5" y="27" width="62" height="23" rx="6" fill="#111619"></rect><rect x="5" y="96" width="62" height="23" rx="6" fill="#111619"></rect>
+<path d="M18 5 Q36 -2 54 5 Q63 10 63 27 L63 120 Q63 136 53 139 Q36 144 19 139 Q9 136 9 120 L9 27 Q9 10 18 5 Z" fill="#7c8b96" stroke="#11171b" stroke-opacity="0.65" stroke-width="1.5"></path>
+<path d="M13 23 Q14 11 22 8 L18 45 L18 126 Q13 119 13 108 Z" fill="#ffffff" fill-opacity="0.32"></path><path d="M54 10 Q61 18 60 34 L60 118 Q58 130 53 133 L55 101 L55 45 Z" fill="#000000" fill-opacity="0.22"></path>
+<path d="M22 14 L25 37 M50 14 L47 37" fill="none" stroke="#000000" stroke-opacity="0.3" stroke-width="1.5"></path>
+<path d="M14 49 Q36 34 58 49 L53 65 Q36 58 19 65 Z" fill="#17242d"></path><path d="M19 47 Q27 42 35 42 L28 60 L21 62 Z" fill="#ffffff" fill-opacity="0.25"></path>
+
+
+<path d="M19 121 Q36 126 53 121 L57 130 Q36 137 15 130 Z" fill="#17242d"></path>
+<path d="M13 53 L17 68 L17 103 L12 109 Z M59 53 L55 68 L55 103 L60 109 Z" fill="#17242d"></path>
+<path d="M9 54 L2 57 L2 62 L9 61 Z M63 54 L70 57 L70 62 L63 61 Z" fill="#7c8b96" stroke="#11171b"></path>
+<path d="M15 10 L23 6 L20 13 Z M57 10 L49 6 L52 13 Z" fill="#ffffff"></path><path d="M13 130 L22 137 L17 138 Z M59 130 L50 137 L55 138 Z" fill="#d51f31"></path>
+</svg><span>Fortuner<span>Decided</span></span></button><button type="button" class="bay late" aria-pressed="false" aria-label="Vios, 2 d late"><svg aria-hidden="true" width="60" height="124" viewBox="0 0 72 144" style="overflow: visible">
+<rect x="12" y="9" width="58" height="136" rx="20" fill="#000000" fill-opacity="0.45"></rect>
+<rect x="5" y="27" width="62" height="23" rx="6" fill="#111619"></rect><rect x="5" y="96" width="62" height="23" rx="6" fill="#111619"></rect>
+<path d="M18 5 Q36 -2 54 5 Q63 10 63 27 L63 120 Q63 136 53 139 Q36 144 19 139 Q9 136 9 120 L9 27 Q9 10 18 5 Z" fill="#2d72b2" stroke="#11171b" stroke-opacity="0.65" stroke-width="1.5"></path>
+<path d="M13 23 Q14 11 22 8 L18 45 L18 126 Q13 119 13 108 Z" fill="#ffffff" fill-opacity="0.32"></path><path d="M54 10 Q61 18 60 34 L60 118 Q58 130 53 133 L55 101 L55 45 Z" fill="#000000" fill-opacity="0.22"></path>
+<path d="M22 14 L25 37 M50 14 L47 37" fill="none" stroke="#000000" stroke-opacity="0.3" stroke-width="1.5"></path>
+<path d="M14 49 Q36 34 58 49 L53 65 Q36 58 19 65 Z" fill="#17242d"></path><path d="M19 47 Q27 42 35 42 L28 60 L21 62 Z" fill="#ffffff" fill-opacity="0.25"></path>
+
+
+<path d="M19 121 Q36 126 53 121 L57 130 Q36 137 15 130 Z" fill="#17242d"></path>
+<path d="M13 53 L17 68 L17 103 L12 109 Z M59 53 L55 68 L55 103 L60 109 Z" fill="#17242d"></path>
+<path d="M9 54 L2 57 L2 62 L9 61 Z M63 54 L70 57 L70 62 L63 61 Z" fill="#2d72b2" stroke="#11171b"></path>
+<path d="M15 10 L23 6 L20 13 Z M57 10 L49 6 L52 13 Z" fill="#ffffff"></path><path d="M13 130 L22 137 L17 138 Z M59 130 L50 137 L55 138 Z" fill="#d51f31"></path>
+</svg><span>Vios<span>2 d late</span></span></button></div></div>
+<ul><li>Cars on schedule have no background color or status text.</li><li>When a car is selected, yellow replaces its status color. Keep the status text.</li><li>Stages follow this order: Acquired, Inspection, Preparation, Ready, Available, Reserved.</li></ul>
+
+<h3>Decision card and buttons</h3>
+<div class="grid" style="align-items:start"><div class="card"><div><h3>Clear the delay</h3><span class="quiet">2018 Toyota Fortuner, AA-0121</span></div><p>Preparation for 14 days, 7 days past target.</p><div style="display:flex;justify-content:space-between;gap:12px"><strong>₱1,150,000</strong><span class="quiet">Carlo Mendoza</span></div><button type="button" class="btn">Open in showroom</button><button type="button" class="btn two">Move to Ready</button></div>
+<div class="box"><p>Use one yellow main button per card. Give the second button an outline. Name buttons after what they do.</p><p>On the vehicle page, the main button is “Mark as decided”. It changes to “Reopen decision” after someone uses it.</p><button type="button" class="pill" id="filter" aria-pressed="false" style="width:fit-content">Show open decisions</button><p>The filter turns yellow when it's on. Cars that don't match fade on desktop and are hidden on phones.</p></div></div>
+
+<h3>Stage road</h3>
+<div class="lot"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><strong style="font-size:27px;font-stretch:108%;letter-spacing:-.04em">Preparation</strong><span>Day 14, target 7, 7 days late</span></div><ol class="steps" style="display:grid;margin:0"><li class="past">Acquired</li><li class="past">Inspection</li><li aria-current="step">Preparation</li><li>Ready</li><li>Available</li><li>Reserved</li></ol></div>
+<p>Earlier stages are gray, the current stage is yellow and later stages are dark. On the vehicle page, H also shows a small picture of the car in its current stage.</p>
+
+<h3>Information panels</h3>
+<div class="grid"><div class="tile"><h3>Test drives today</h3><span>10:00 AM, Marco Dela Cruz<br><span style="color:var(--soft)">2022 Honda Civic RS, confirmed</span></span></div><div class="tile sand"><h3>3 sold this month</h3><span>Use sand for the sales chart and test-drive details. Chart bars use asphalt gray.</span></div><div class="tile yellow"><h3>List price</h3><strong>₱1,180,000</strong></div></div>
+<p>Use one yellow panel per page for its key number. These figures are made-up examples from H.</p>
+
+<h3>Menu and messages</h3>
+<ul><li>On desktop, use one menu across the top. H keeps Live lot highlighted on both approved screens. At 760px or less, put the links behind a Menu button.</li><li>After a move, show a warm-white message at the bottom with a dark Undo button. Keep it there until someone uses Undo or moves another car.</li><li>Car drawings show the type of car and its paint color. They don't show the exact model.</li></ul>
+</section>
+
+<section id="screens">
+<div class="head"><h2>Approved screens</h2><span class="tag yes">Approved</span></div>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Live lot</th><th>Vehicle page</th></tr></thead><tbody>
+<tr><td>Purpose</td><td>Find the car that needs attention</td><td>Understand one car and take the next step</td></tr>
+<tr><td>Main area</td><td>Six stages in two rows, separated by a road. The selected car is beside them.</td><td>Back button, model name, lit car and decision card</td></tr>
+<tr><td>Below</td><td>Test drives, sales and expected profit</td><td>Stage road, price, test drive and today's decisions</td></tr>
+<tr><td>On phones</td><td>Tap a car to open its page</td><td>Car details, lit car, decision card, stages, then panels</td></tr>
+<tr><td>Sales Agent</td><td>No profit panel, Settings link or Move button</td><td>No Settings link, Move button or decision button</td></tr>
+</tbody></table></div>
+<p>Hiding something on the page doesn't protect it. The server must never send profit numbers to someone who isn't allowed to see them, and it must check every change.</p>
+</section>
+
+<section id="other">
+<div class="head"><h2>Other pages</h2><span class="tag maybe">Proposed</span></div>
+<p>The app on the <code>feat/phase-1-foundation</code> branch also has these pages. H doesn't show them, so review each idea before building it. The current light design and sidebar are placeholders.</p>
+<div class="scroll"><table><thead><tr><th>Page</th><th>How to use H's style</th></tr></thead><tbody>
+<tr><td>Dashboard</td><td>Replace it with Live lot. H already includes sales, test drives and profit.</td></tr>
+<tr><td>Vehicle inventory</td><td>Use one flat, dark panel with search and a clear list. Add a small car drawing to each row. Open the vehicle page when someone selects a row.</td></tr>
+<tr><td>Test drives</td><td>Use a list ordered by time, with the car, customer, agent and status.</td></tr>
+<tr><td>Customers and deals</td><td>Use dark lists and warm-white cards for the next step. Skip the parking bays because these pages don't show cars on the lot.</td></tr>
+<tr><td>Reports</td><td>Put charts on sand panels, with asphalt-gray bars. Label the values. Don't use status colors for other data.</td></tr>
+<tr><td>Company, Modules and Users</td><td>Use flat, dark panels and a short page title. Skip the showroom lights so the settings are easy to read.</td></tr>
+<tr><td>Sign in</td><td>Use a lit showroom beside a warm-white form. On phones, show the form first.</td></tr>
+<tr><td>Loading, empty, error and no access</td><td>Use a flat, dark panel. Explain what happened and give one clear next step. Don't rely on color.</td></tr>
+</tbody></table></div>
+<h3>Form field</h3>
+<div class="box"><label class="field" for="company">Company name<input id="company" value="Apex Autohaus" autocomplete="off"></label><p>Keep the label visible. Use a page-black background, a 2px border, 10px corners and a height of at least 48px. Put any error below the field and explain how to fix it.</p></div>
+</section>
+
+<section id="access">
+<div class="head"><h2>Accessibility</h2></div>
+<span class="tag yes">Approved</span>
+<ul><li>Use real buttons, links and lists. Every bay has a full spoken label with the car, stage, days and status.</li><li>Make buttons and menu links at least 44px tall.</li><li>When someone switches screens, move keyboard focus to the new page title.</li><li>Screen readers skip decorative model names, lights and car drawings.</li></ul>
+<span class="tag maybe">Proposed improvements</span>
+<div class="box"><p>H draws a white focus outline 3px outside each button. It shows up well on dark areas, but its contrast is only 1.1:1 on warm-white cards. Put a dark ring around it. Dark ink on warm white has a contrast of 15.9:1, and the white line still shows on dark areas.</p><div class="rings"><div><div class="ring h">Open car</div><p>H now</p></div><div><div class="ring fix">Open car</div><p>Proposed</p></div></div><p>Parking bays touch each other, so draw both lines inside the bay. Check the outline on every bay color.</p></div>
+<ul><li>Add “Done”, “Now” and “Next” to the stage road, so the order doesn't rely on color.</li><li>Use 16px text in form fields, so iPhones don't zoom in when someone types.</li><li>If you add motion, respect reduced-motion settings. The page must also look right without it.</li><li>For more cars than the map can show clearly, add search and a list. Test with your team to choose when to switch.</li></ul>
+</section>
+
+<section id="apply">
+<div class="head"><h2>Use it in CarSys</h2><span class="tag maybe">Proposed plan</span></div>
+<p>This guide doesn't change the app. When you're ready, use this order:</p>
+<ol style="margin:0;padding-left:22px;display:grid;gap:9px;max-width:70ch"><li><strong>Choose where to start.</strong> I suggest <code>feat/phase-1-foundation</code>, which is newer and has more pages. It shares no Git history with <code>main</code>, so decide how to combine them first.</li><li><strong>Update the spec.</strong> It still asks for a light design with a sidebar. Make this guide the new visual reference.</li><li><strong>Add the colors and font.</strong> Replace the placeholder values in <code>globals.css</code>. Give each color a name based on its job, then check every page.</li><li><strong>Update the shared parts.</strong> Start with the menu, buttons, fields, cards and messages. Keep sign-in and permissions as they are.</li><li><strong>Build Live lot, then the vehicle page.</strong> Use real data that each person is allowed to see.</li><li><strong>Update the other pages one at a time.</strong> Get each proposed page approved first.</li><li><strong>Test every role.</strong> Check desktop, 390px phones, keyboard use and every loading, empty and error message.</li></ol>
+
+<h3>Colors to copy</h3>
+<p>These are H's approved values. I chose the names. They may not match the app's current names, so connect them carefully instead of pasting over the whole file.</p>
+<div class="code"><header><code>H colors (CSS)</code><button type="button" class="copy" id="copy-code">Copy</button></header><pre tabindex="0"><code id="tokens"></code></pre></div>
+
+<h3>Decisions before building</h3>
+<ul><li>Should Live lot replace the dashboard as the home page?</li><li>What are your real target days for each stage?</li><li>Who can make decisions? The current app doesn't store them.</li><li>Where will car photos, body types, owners and stage dates come from? The app already has a text field for color, but its names need matching paint colors for the drawings.</li><li>Do you approve each item marked Proposed?</li></ul>
+<p>For code examples, see the <a href="https://claude.ai/artifact/4xkmruL5aqix2T37VdS7fB">Live Lot</a> and <a href="https://claude.ai/artifact/FGPGYqCb412YseA4HyTSPV">Vehicle Page</a> tutorials. I wrote them before I found the existing app, so they use a separate practice app. They also include changes that aren't in H. <strong>If they don't match, follow this guide.</strong></p>
+</section>
+</main>
+</div>
+
+<script>
+const colors=[
+['Page black','page','#0e1011','Page and menu background'],['Panel','panel','#1d1f20','Dark information panels'],['Asphalt','asphalt','#30363a','Lot, stage road and chart bars'],
+['Warm white','light','#f4f1ea','Main text on dark and decision cards'],['Soft text','soft','#d3cec3','Less important text on dark'],['Sand','sand','#e3ded2','Sales and test-drive panels'],
+['Ink','ink','#171717','Text on light colors and yellow'],['Muted ink','muted','#56524b','Less important text on warm white'],['Signal yellow','signal','#ffc928','Main action, selected and current'],
+['Road line','road-line','#eeeae0','Parking lines'],['Late','late','#913710','Cars past their target'],['Due today','due','#715500','A hold that ends today'],
+['Decided','decided','#59645c','A decision marked as done'],['Lamp','lamp','#fff6df','Overhead light'],['Platform gold','platform-edge','#c0a65e','Edge of the platform'],['Model name','model-word','#918b7f','Large showroom name, decoration only']];
+async function copyText(text,button,done){try{await navigator.clipboard.writeText(text);done('Copied')}catch{const r=document.createRange();r.selectNodeContents(button);const s=getSelection();s.removeAllRanges();s.addRange(r);done('Press copy')}}
+const list=document.getElementById('swatches');
+colors.forEach(([name,token,hex,use])=>{const b=document.createElement('button');b.type='button';b.className='swatch';b.style.background=hex;
+const light=['light','soft','sand','signal','road-line','lamp','platform-edge','model-word'].includes(token);b.style.color=light?'#171717':'#ffffff';
+const top=document.createElement('span'),title=document.createElement('strong'),code=document.createElement('code');title.textContent=name;top.append(title,use);code.textContent=hex;b.append(top,code);
+b.addEventListener('click',()=>copyText(hex,code,(m)=>{code.textContent=m==='Copied'?'Copied '+hex:hex;setTimeout(()=>{code.textContent=hex},1800)}));list.append(b)});
+const tokens=document.getElementById('tokens');tokens.textContent=':root {\n'+colors.map(([,t,h])=>'  --carsys-'+t+': '+h+';').join('\n')+'\n}';
+const copy=document.getElementById('copy-code');copy.addEventListener('click',()=>copyText(tokens.textContent,tokens,(m)=>{copy.textContent=m==='Copied'?'Copied':'Selected';setTimeout(()=>{copy.textContent='Copy'},1800)}));
+const bays=[...document.querySelectorAll('.bay')];bays.forEach((bay)=>bay.addEventListener('click',()=>bays.forEach((b)=>b.setAttribute('aria-pressed',String(b===bay)))));
+const filter=document.getElementById('filter');filter.addEventListener('click',()=>filter.setAttribute('aria-pressed',String(filter.getAttribute('aria-pressed')!=='true')));
+</script>
+</body>
+</html>
