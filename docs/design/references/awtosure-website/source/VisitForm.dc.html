@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit request form</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<form onSubmit="{{ submit }}" noValidate="{{ yes }}" style="color: {{ ink }}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; font-size: 16px; line-height: 1.4">
+<label for="visit-name" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Your name
+<input id="visit-name" name="name" autoComplete="name" aria-invalid="{{ nameBad }}" aria-describedby="visit-name-error" style="width: 100%; min-height: 50px; box-sizing: border-box; padding: 0 14px; border: 2px solid {{ line }}; border-radius: {{ radius }}; background: {{ field }}; color: {{ ink }}; font: inherit; font-weight: 400">
+<span id="visit-name-error" style="color: {{ error }}; font-weight: 600">{{ nameError }}</span>
+</label>
+<label for="visit-mobile" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Mobile number
+<input id="visit-mobile" name="mobile" type="tel" inputMode="tel" autoComplete="tel" aria-invalid="{{ mobileBad }}" aria-describedby="visit-mobile-error" style="width: 100%; min-height: 50px; box-sizing: border-box; padding: 0 14px; border: 2px solid {{ line }}; border-radius: {{ radius }}; background: {{ field }}; color: {{ ink }}; font: inherit; font-weight: 400">
+<span id="visit-mobile-error" style="color: {{ error }}; font-weight: 600">{{ mobileError }}</span>
+</label>
+<label for="visit-car" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Car
+<select id="visit-car" name="car" value="{{ car }}" onChange="{{ setCar }}" style="width: 100%; min-height: 50px; box-sizing: border-box; padding: 0 12px; border: 2px solid {{ line }}; border-radius: {{ radius }}; background: {{ field }}; color: {{ ink }}; font: inherit; font-weight: 400">
+<option value="">I'm not sure yet</option>
+<option value="2019 Ford Everest">2019 Ford Everest</option>
+<option value="2020 Mazda CX-5">2020 Mazda CX-5</option>
+<option value="2021 Nissan Terra">2021 Nissan Terra</option>
+<option value="2021 Kia Seltos">2021 Kia Seltos</option>
+<option value="2020 Honda BR-V">2020 Honda BR-V</option>
+<option value="2022 Honda Civic RS">2022 Honda Civic RS</option>
+<option value="2022 Toyota Rush">2022 Toyota Rush</option>
+<option value="2021 MG ZS">2021 MG ZS</option>
+</select>
+</label>
+<label for="visit-day" style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Best day (optional)
+<input id="visit-day" name="day" type="date" style="width: 100%; min-height: 50px; box-sizing: border-box; padding: 0 14px; border: 2px solid {{ line }}; border-radius: {{ radius }}; background: {{ field }}; color: {{ ink }}; font: inherit; font-weight: 400">
+</label>
+<button type="submit" style="grid-column: 1 / -1; min-height: 56px; padding: 0 22px; border: 0; border-radius: {{ radius }}; background: {{ accent }}; color: {{ accentInk }}; font: inherit; font-size: 18px; font-weight: 750; cursor: pointer">Request a visit</button>
+<p role="status" style="grid-column: 1 / -1; min-height: 24px; margin: 0; font-weight: 600">{{ message }}</p>
+</form>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#b4000c"},"$preview":{"width":640,"height":420}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { car: props.car ?? '', nameError: '', mobileError: '', message: 'This is a design preview. It doesn\'t send or save anything.' };
+}
+componentDidUpdate(prevProps) {
+if (prevProps && prevProps.car !== this.props.car) this.setState({ car: this.props.car ?? '' });
+}
+renderVals() {
+const s = this.state;
+return {
+yes: true,
+ink: this.props.ink ?? '#15191b', field: this.props.field ?? '#ffffff', line: this.props.line ?? '#6b7378',
+accent: this.props.accent ?? '#b4000c', accentInk: this.props.accentInk ?? '#ffffff',
+error: this.props.error ?? '#a30010', radius: this.props.radius ?? '6px',
+car: s.car, nameError: s.nameError, mobileError: s.mobileError, message: s.message,
+nameBad: !!s.nameError, mobileBad: !!s.mobileError,
+setCar: (e) => this.setState({ car: e.target.value }),
+submit: (e) => {
+e.preventDefault();
+const form = e.currentTarget;
+const name = form.elements.name.value.trim();
+const digits = form.elements.mobile.value.replace(/\D/g, '');
+const nameError = name ? '' : 'Enter your name.';
+const mobileError = /^(09\d{9}|639\d{9})$/.test(digits) ? '' : 'Enter a mobile number, such as 0917 123 4567.';
+this.setState({ nameError, mobileError, message: nameError || mobileError ? 'Check the highlighted details.' : 'Your details look right. This is a preview, so nothing was sent.' });
+if (nameError) form.elements.name.focus();
+else if (mobileError) form.elements.mobile.focus();
+}
+};
+}
+}
+</script>
+</body>
+</html>

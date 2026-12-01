@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AwtoSure Sure Check homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+<style>
+body{margin:0}
+a{color:#ffffff}a:hover{color:#ffd977}
+button{font:inherit;cursor:pointer}
+button:active{filter:brightness(.92)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffffff;outline-offset:2px;box-shadow:0 0 0 8px #10231a}
+</style>
+</helmet>
+<div id="top" style="background: #eef2f1; color: #10231a; font-family: 'Bricolage Grotesque', Arial, sans-serif; font-size: 18px; line-height: 1.5">
+
+<section style="background: #0e4933; color: #ffffff">
+<header style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 20px clamp(20px, 3.2vw, 46px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 30px">
+<a href="#top" style="display: block; width: min(250px, 66vw)"><img src="awtosure/awtosure-wordmark.png" alt="AwtoSure" width="1095" height="124" style="display: block; width: 100%; height: auto"></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 24px">
+<a href="#check" style="min-height: 44px; box-sizing: border-box; padding: 9px 0; text-decoration: none">What to check</a>
+<a href="#cars" style="min-height: 44px; box-sizing: border-box; padding: 9px 0; text-decoration: none">Cars</a>
+<a href="#visit" style="min-height: 46px; box-sizing: border-box; padding: 10px 20px; border-radius: 23px; background: #ffffff; color: #10231a; font-weight: 700; text-decoration: none">Book a visit</a>
+</nav>
+</header>
+
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 42px clamp(20px, 3.2vw, 46px) 0; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 60px">
+<h1 style="flex: 2 1 620px; margin: 0; font-size: clamp(56px, 8.2vw, 124px); line-height: 0.9; font-weight: 750; font-stretch: 86%; letter-spacing: -0.035em; word-spacing: 0.08em; text-wrap: balance">Know the car before you say yes.</h1>
+<p style="flex: 1 1 270px; max-width: 34ch; margin: 0 0 12px; font-size: 21px; line-height: 1.4">Explore the car. Add the checks you want to make when you visit.</p>
+</div>
+
+<div id="check" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 34px clamp(20px, 3.2vw, 46px) 54px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 26px">
+<div style="flex: 2.2 1 560px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 28px">
+<div style="position: relative; width: 100%">
+<dc-import name="Car" kind="suv" paint="#eef2f3" hint-size="100%,350px"></dc-import>
+<sc-for list="{{ checks }}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" aria-label="{{ c.title }}" style="position: absolute; left: {{ c.x }}; top: {{ c.y }}; width: clamp(30px, 3.4vw, 48px); height: clamp(30px, 3.4vw, 48px); transform: translate(-50%, -50%); padding: 0; border: 3px solid #ffffff; border-radius: 50%; background: {{ c.bg }}; color: {{ c.ink }}; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; font-weight: 800">{{ c.mark }}</button></sc-for>
+</div>
+<div role="group" aria-label="Choose what to check" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ checks }}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height: 46px; padding: 0 17px; border: 2px solid {{ c.tabLine }}; border-radius: 23px; background: {{ c.tabBg }}; color: {{ c.tabInk }}; font-weight: 650">{{ c.short }}</button></sc-for></div>
+</div>
+
+<section aria-live="polite" aria-labelledby="check-title" style="flex: 1 1 330px; min-width: 0; box-sizing: border-box; padding: 30px; border-radius: 22px; background: #ffd15c; color: #10231a; display: flex; flex-direction: column; justify-content: space-between; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 14px"><h2 id="check-title" style="margin: 0; font-size: 40px; line-height: 1; font-weight: 750; font-stretch: 88%; letter-spacing: -0.035em">{{ current.title }}</h2><p style="margin: 0; font-size: 20px">{{ current.text }}</p><p style="margin: 0"><strong>Ask:</strong> {{ current.ask }}</p></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><button type="button" onClick="{{ toggle }}" aria-pressed="{{ current.saved }}" style="min-height: 54px; padding: 0 20px; border: 0; border-radius: 27px; background: #10231a; color: #ffffff; font-weight: 700">{{ toggleText }}</button><strong>{{ savedText }}</strong></div>
+</section>
+</div>
+</section>
+
+<main>
+<section id="cars" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 86px clamp(20px, 3.2vw, 46px)">
+<div style="padding-bottom: 30px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 36px"><h2 style="margin: 0; font-size: clamp(46px, 5.8vw, 84px); line-height: 0.95; font-weight: 750; font-stretch: 86%; letter-spacing: -0.032em; word-spacing: 0.06em">Cars to see</h2><div role="group" aria-label="Car type" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ types }}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="min-height: 48px; padding: 0 19px; border: 2px solid #10231a; border-radius: 24px; background: {{ t.bg }}; color: {{ t.ink }}; font-weight: 650">{{ t.label }}</button></sc-for></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 14px">
+<sc-for list="{{ cars }}" as="v" hint-placeholder-count="8">
+<article style="min-width: 0; box-sizing: border-box; padding: 20px; border-radius: 22px; background: #ffffff; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px">
+<div style="flex: 1 1 210px; min-width: 0; box-sizing: border-box; padding: 22px 14px 12px; border-radius: 14px; background: {{ v.tile }}"><dc-import name="Car" kind="{{ v.kind }}" paint="{{ v.paint }}" hint-size="100%,86px"></dc-import></div>
+<div style="flex: 1.2 1 210px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px"><h3 style="margin: 0; font-size: 24px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">{{ v.name }}</h3><span style="color: #4c5e55">{{ v.type }}</span><strong style="padding: 7px 0 10px; font-size: 27px; line-height: 1.1">{{ v.price }}</strong><a href="#visit" onClick="{{ v.pick }}" aria-label="{{ v.linkLabel }}" style="min-height: 44px; box-sizing: border-box; padding: 8px 17px; border-radius: 22px; background: #0e4933; color: #ffffff; font-weight: 650; text-decoration: none">Visit this car</a></div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #b4000c; color: #ffffff">
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 74px clamp(20px, 3.2vw, 46px); display: flex; flex-wrap: wrap; gap: 34px 70px">
+<h2 style="flex: 1 1 420px; margin: 0; font-size: clamp(46px, 5.8vw, 84px); line-height: 0.95; font-weight: 750; font-stretch: 86%; letter-spacing: -0.032em; word-spacing: 0.06em; text-wrap: balance">Look at the papers, too.</h2>
+<div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 18px; font-size: 21px; line-height: 1.45"><p style="max-width: 48ch; margin: 0">Ask to see the Official Receipt (OR) and Certificate of Registration (CR).</p><p style="max-width: 48ch; margin: 0">Compare the engine and chassis numbers on the CR with the numbers on the car.</p></div>
+</div>
+</section>
+
+<section id="visit" style="background: #ffffff">
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 78px clamp(20px, 3.2vw, 46px); display: flex; flex-wrap: wrap; align-items: center; gap: 42px 70px">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px"><h2 style="margin: 0; font-size: clamp(46px, 5.8vw, 84px); line-height: 0.95; font-weight: 750; font-stretch: 86%; letter-spacing: -0.032em; word-spacing: 0.06em">Come see it</h2><dc-import name="VisitForm" car="{{ car }}" accent="#0e4933" accent-ink="#ffffff" ink="#10231a" radius="14px" hint-size="100%,390px"></dc-import></div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px"><img src="awtosure/awtosure-original.png" alt="AwtoSure" width="1280" height="426" style="display: block; width: 100%; max-width: 620px; height: auto"><p style="margin: 0; font-size: 20px">[YOUR ADDRESS]<br>[YOUR OPENING HOURS]<br>[YOUR PHONE NUMBER]</p></div>
+</div>
+</section>
+</main>
+
+<footer style="background: #0e4933; color: #ffffff"><div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 32px clamp(20px, 3.2vw, 46px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px"><img src="awtosure/awtosure-wordmark.png" alt="AwtoSure" width="1095" height="124" style="display: block; width: 230px; height: auto"><span>Example cars and prices. Drawings show the type of car, not the exact model.</span></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { check: 0, saved: {}, type: 'All', car: '' };
+}
+renderVals() {
+const s = this.state;
+const data = [
+['Tires', 'Check the tires', 'Look for cracks and uneven wear. Uneven wear can be a sign of alignment or suspension problems.', 'How old are the tires?', 23.4, 78],
+['Doors', 'Check the doors and panels', 'Look for uneven gaps or paint that doesn\'t match. Either can be a sign of past repairs.', 'Has any part been repaired or repainted?', 44.5, 50],
+['Inside', 'Check the inside', 'Try the windows, seats and air conditioning. See if any warning lights stay on after the engine starts.', 'Does everything inside work?', 55.5, 22],
+['Engine', 'Check the engine', 'Ask to see it start when it\'s cold. Listen for unusual sounds and look for leaks.', 'Are there service records?', 78, 41],
+['Lights', 'Check the lights', 'Turn on each light. Look for water inside the covers, cracks and dim bulbs.', 'Have any lights been replaced?', 91, 48]
+];
+const count = Object.values(s.saved).filter(Boolean).length;
+const checks = data.map(([short, title, text, ask, x, y], i) => {
+const on = i === s.check, saved = !!s.saved[i];
+return { short: saved ? short + ', added' : short, title, text, ask, x: x + '%', y: y + '%', on, saved, mark: saved ? '✓' : '+', bg: on ? '#ffd15c' : '#0e4933', ink: on ? '#10231a' : '#ffffff', tabBg: on ? '#ffffff' : '#0e4933', tabInk: on ? '#10231a' : '#ffffff', tabLine: on ? '#ffffff' : '#83a697', pick: () => this.setState({ check: i }) };
+});
+const raw = [
+['2019 Ford Everest', 'SUV', 'suv', '#e9edef', '₱1,180,000', '#0e4933'], ['2020 Mazda CX-5', 'SUV', 'suv', '#b01f2d', '₱1,195,000', '#ffd15c'], ['2021 Nissan Terra', 'SUV', 'suv', '#49705a', '₱1,420,000', '#d7dfdc'], ['2021 Kia Seltos', 'SUV', 'suv', '#e9edef', '₱890,000', '#b4000c'],
+['2020 Honda BR-V', 'MPV', 'mpv', '#68757e', '₱798,000', '#ffd15c'], ['2022 Honda Civic RS', 'Sedan', 'sedan', '#e9edef', '₱1,380,000', '#0e4933'], ['2022 Toyota Rush', 'SUV', 'suv', '#2d6fa8', '₱945,000', '#d7dfdc'], ['2021 MG ZS', 'SUV', 'suv', '#333c43', '₱650,000', '#ffd15c']
+];
+return {
+checks, current: checks[s.check],
+toggle: () => this.setState((old) => ({ saved: { ...old.saved, [old.check]: !old.saved[old.check] } })),
+toggleText: checks[s.check].saved ? 'Remove from my list' : 'Add to my list',
+savedText: count === 0 ? 'Your list is empty' : count + (count === 1 ? ' check' : ' checks') + ' on your list',
+car: s.car,
+types: ['All', 'SUV', 'MPV', 'Sedan'].map((label) => ({ label, on: s.type === label, bg: s.type === label ? '#10231a' : '#eef2f1', ink: s.type === label ? '#ffffff' : '#10231a', pick: () => this.setState({ type: label }) })),
+cars: raw.filter((v) => s.type === 'All' || v[1] === s.type).map(([name, type, kind, paint, price, tile]) => ({ name, type, kind, paint, price, tile, linkLabel: 'Visit this car: ' + name, pick: () => this.setState({ car: name }) }))
+};
+}
+}
+</script>
+</body>
+</html>

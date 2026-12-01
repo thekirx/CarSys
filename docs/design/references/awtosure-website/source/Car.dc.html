@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle illustration</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; line-height: 0">
+<svg aria-hidden="true" viewBox="0 -24 640 250" width="100%" style="display: block; overflow: visible">
+<defs>
+<linearGradient id="carShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.55"></stop><stop offset="0.3" stop-color="#ffffff" stop-opacity="0.16"></stop><stop offset="0.46" stop-color="#ffffff" stop-opacity="0.3"></stop><stop offset="0.52" stop-color="#000000" stop-opacity="0.06"></stop><stop offset="0.82" stop-color="#000000" stop-opacity="0.42"></stop><stop offset="1" stop-color="#000000" stop-opacity="0.66"></stop></linearGradient>
+<linearGradient id="carEnds" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000000" stop-opacity="0.4"></stop><stop offset="0.14" stop-color="#000000" stop-opacity="0"></stop><stop offset="0.8" stop-color="#ffffff" stop-opacity="0"></stop><stop offset="0.91" stop-color="#ffffff" stop-opacity="0.22"></stop><stop offset="1" stop-color="#000000" stop-opacity="0.3"></stop></linearGradient>
+<linearGradient id="carGlass" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#7f93a3"></stop><stop offset="0.4" stop-color="#2b3945"></stop><stop offset="1" stop-color="#0c1318"></stop></linearGradient>
+<linearGradient id="carRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8fa"></stop><stop offset="0.5" stop-color="#9aa5af"></stop><stop offset="1" stop-color="#58636d"></stop></linearGradient>
+<radialGradient id="carGround"><stop offset="0" stop-color="#000000" stop-opacity="0.62"></stop><stop offset="0.6" stop-color="#000000" stop-opacity="0.26"></stop><stop offset="1" stop-color="#000000" stop-opacity="0"></stop></radialGradient>
+</defs>
+<ellipse cx="322" cy="205" rx="316" ry="17" fill="url(#carGround)"></ellipse>
+<rect x="84" y="126" width="466" height="58" rx="12" fill="#0b0e11"></rect>
+<path d="{{ body }}" fill="{{ paint }}"></path>
+<path d="{{ body }}" fill="url(#carShade)"></path>
+<path d="{{ body }}" fill="url(#carEnds)"></path>
+<path d="{{ rails }}" fill="none" stroke="#15191d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="{{ roof }}" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.5" stroke-linecap="round"></path>
+<path d="{{ glass }}" fill="url(#carGlass)" stroke="#0a0e12" stroke-width="3" stroke-linejoin="round"></path>
+<path d="{{ glint }}" fill="#ffffff" fill-opacity="0.17"></path>
+<path d="{{ shoulder }}" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"></path>
+<path d="{{ crease }}" fill="none" stroke="#000000" stroke-opacity="0.26" stroke-width="3" stroke-linecap="round"></path>
+<path d="{{ doors }}" fill="none" stroke="#000000" stroke-opacity="0.48" stroke-width="1.8"></path>
+<path d="{{ handles }}" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round"></path>
+<path d="{{ trim }}" fill="#15191d"></path>
+<path d="{{ arches }}" fill="none" stroke="#15191d" stroke-width="{{ archWidth }}"></path>
+<path d="{{ mirror }}" fill="{{ paint }}" stroke="#0a0e12" stroke-width="2"></path>
+<path d="{{ head }}" fill="#f7fbff" stroke="#3a4650" stroke-width="2"></path>
+<path d="{{ tail }}" fill="#d3222f" stroke="#68101a" stroke-width="2"></path>
+<sc-for list="{{ wheels }}" as="w" hint-placeholder-count="2">
+<g transform="{{ w.at }}">
+<circle r="38" fill="#0c0f12"></circle>
+<circle r="35" fill="none" stroke="#333b42" stroke-width="2"></circle>
+<circle r="27" fill="#20272d"></circle>
+<path d="{{ spokes }}" fill="none" stroke="url(#carRim)" stroke-width="4.6" stroke-linecap="round"></path>
+<circle r="26" fill="none" stroke="url(#carRim)" stroke-width="3.5"></circle>
+<circle r="6" fill="#dce2e7" stroke="#48525a" stroke-width="2"></circle>
+</g>
+</sc-for>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["suv","pickup","sedan","mpv"],"default":"suv"},"paint":{"editor":"color","default":"#c8561b"},"$preview":{"width":640,"height":250}}'>
+class Component extends DCLogic {
+renderVals() {
+const kind = this.props.kind ?? 'suv';
+const front = 'Q606 172 594 174 L546 174 A51 51 0 0 0 444 174 L201 174 A51 51 0 0 0 99 174 L54 174 ';
+const shapes = {
+suv: {
+body: 'M42 158 L40 92 Q40 78 48 70 L58 16 Q63 -4 84 -7 L338 -10 Q364 -10 382 4 L440 64 Q528 66 576 76 Q598 82 602 102 L606 158 ' + front + 'Q42 172 42 158 Z',
+roof: 'M84 -4 L336 -7 Q360 -7 378 6', rails: 'M100 -8 L110 -16 L308 -18 L320 -10',
+glass: 'M76 16 Q79 6 90 5 L176 2 L176 62 L64 64 Z M186 2 L282 0 L282 60 L186 62 Z M292 0 L336 0 Q356 1 368 12 L416 59 L292 60 Z',
+glint: 'M110 4 L146 3 L110 63 L78 64 Z M214 1 L244 1 L214 61 L190 62 Z M316 0 L342 0 L318 59 L296 60 Z',
+doors: 'M181 66 L181 162 M287 64 L287 164 M424 68 Q414 118 434 148',
+shoulder: 'M58 80 Q240 72 436 73 Q520 75 558 82', handles: 'M200 91 H224 M304 90 H328',
+mirror: 'M398 49 L419 47 Q429 50 426 67 L402 67 Z',
+head: 'M558 82 Q590 88 598 105 L568 101 Z', tail: 'M40 86 L50 74 L54 112 L40 114 Z'
+},
+pickup: {
+body: 'M34 158 L34 84 Q35 76 46 75 L204 73 L216 14 Q221 -2 238 -4 L346 -6 Q370 -5 386 8 L440 66 Q528 68 576 79 Q598 85 602 104 L606 158 ' + front + 'Q35 172 34 158 Z',
+roof: 'M238 -1 L344 -3 Q366 -2 382 10', rails: 'M42 73 L204 71',
+glass: 'M230 16 Q233 7 244 6 L300 4 L300 66 L219 68 Z M310 4 L344 4 Q362 5 374 16 L418 63 L310 66 Z',
+glint: 'M256 5 L278 5 L252 67 L228 68 Z M328 4 L350 5 L328 65 L313 66 Z',
+doors: 'M208 76 L210 160 M305 70 L305 164 M426 70 Q416 118 434 148',
+shoulder: 'M50 85 Q240 79 438 76 Q520 78 558 86', handles: 'M226 94 H250 M322 92 H346',
+mirror: 'M400 52 L421 50 Q431 53 428 70 L404 70 Z',
+head: 'M558 85 Q590 91 598 108 L568 104 Z', tail: 'M34 86 L47 84 L48 122 L34 124 Z'
+},
+sedan: {
+body: 'M34 156 L37 112 Q40 100 58 97 L116 90 L188 56 Q220 42 268 41 L314 42 Q344 43 370 58 L424 88 Q516 91 562 103 Q592 110 600 126 L606 156 ' + front + 'Q35 172 34 156 Z',
+roof: 'M194 56 Q224 45 270 44 L314 45 Q340 46 362 57', rails: '',
+glass: 'M146 88 L202 61 Q224 52 264 51 L264 86 Z M274 51 L314 52 Q338 54 357 64 L400 85 L274 86 Z',
+glint: 'M214 57 L238 53 L212 87 L174 88 Z M302 52 L324 53 L302 86 L280 86 Z',
+doors: 'M184 92 Q190 122 206 148 M269 89 L269 164 M408 89 Q402 126 432 150',
+shoulder: 'M74 104 Q250 92 426 96 Q520 99 546 106', handles: 'M208 108 H230 M286 108 H308',
+mirror: 'M386 78 L404 76 Q413 78 410 91 L390 91 Z',
+head: 'M548 105 Q584 108 596 124 L562 120 Z', tail: 'M38 109 Q50 102 72 103 L64 118 L37 122 Z'
+},
+mpv: {
+body: 'M38 158 L40 92 L54 28 Q60 10 80 7 L292 3 Q344 4 378 28 L474 84 Q540 90 576 104 Q598 114 602 130 L606 158 ' + front + 'Q38 172 38 158 Z',
+roof: 'M80 10 L292 6 Q340 7 372 29', rails: '',
+glass: 'M74 30 Q77 20 88 19 L168 16 L168 74 L62 76 Z M178 16 L284 14 L284 73 L178 74 Z M294 14 Q342 15 368 34 L430 73 L294 73 Z',
+glint: 'M104 18 L138 17 L106 75 L76 76 Z M206 16 L238 15 L210 74 L182 74 Z M318 15 L342 18 L318 73 L297 73 Z',
+doors: 'M173 78 L175 162 M289 77 L289 164 M444 80 Q424 118 436 148',
+shoulder: 'M58 89 Q240 83 450 87 Q530 93 560 103', handles: 'M196 101 H220 M306 100 H330',
+mirror: 'M406 63 L426 61 Q436 64 433 80 L410 80 Z',
+head: 'M554 99 Q588 110 597 128 L564 121 Z', tail: 'M40 92 L48 58 L57 62 L54 116 L40 118 Z'
+}
+};
+const s = shapes[kind] || shapes.suv;
+const low = kind === 'sedan';
+let spokes = '';
+for (let i = 0; i < 5; i++) {
+for (const off of [-0.13, 0.13]) {
+const a = i * Math.PI * 2 / 5 + off - Math.PI / 2;
+spokes += 'M0 0L' + (Math.cos(a) * 25).toFixed(1) + ' ' + (Math.sin(a) * 25).toFixed(1);
+}
+}
+return {
+...s, spokes,
+paint: this.props.paint ?? '#c8561b',
+crease: 'M208 146 Q320 154 436 143',
+trim: 'M201 174 L206 162 L438 162 L444 174 Z M36 154 L94 154 L99 174 L54 174 Q39 172 36 154 Z M548 154 L606 154 Q606 172 594 174 L546 174 Z',
+arches: 'M99 174 A51 51 0 0 1 201 174 M444 174 A51 51 0 0 1 546 174',
+archWidth: low ? 3 : 9,
+wheels: [{ at: 'translate(150 171)' }, { at: 'translate(495 171)' }]
+};
+}
+}
+</script>
+</body>
+</html>

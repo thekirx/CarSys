@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AwtoSure Fast Lane homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#15191b}a:hover{color:#a3000c}
+button{font:inherit;cursor:pointer}
+button:active{filter:brightness(.92)}
+@media (max-width:760px){.fl-a{left:86%!important}.fl-b{left:100%!important}.fl-c{left:114%!important}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffffff;outline-offset:2px;box-shadow:0 0 0 8px #15191b}
+</style>
+</helmet>
+<div id="top" style="background: #ffffff; color: #15191b; font-family: Barlow, Arial, sans-serif; font-size: 18px; line-height: 1.45">
+
+<section style="position: relative; overflow: hidden; background: #ffffff">
+<div class="fl-a" aria-hidden="true" style="position: absolute; top: -10%; bottom: -10%; left: 50%; width: 10%; transform: skewX(-30deg); background: #2c8424"></div>
+<div class="fl-b" aria-hidden="true" style="position: absolute; top: -10%; bottom: -10%; left: 61.5%; width: 10%; transform: skewX(-30deg); background: #d5000f"></div>
+<div class="fl-c" aria-hidden="true" style="position: absolute; top: -10%; bottom: -10%; left: 73%; width: 70%; transform: skewX(-30deg); background: #f1b938"></div>
+
+<header style="position: relative; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 12px clamp(20px, 3.2vw, 46px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 30px">
+<a href="#top" style="display: block; width: min(270px, 64vw); overflow: hidden"><img src="awtosure/awtosure-original.png" alt="AwtoSure" width="1280" height="426" style="display: block; width: 100%; height: auto"></a>
+<nav aria-label="Main" style="padding: 5px 8px 5px 20px; border-radius: 4px; background: #15191b; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 22px">
+<a href="#cars" style="min-height: 44px; box-sizing: border-box; padding: 9px 0; color: #ffffff; text-decoration: none">Cars</a>
+<a href="#check" style="min-height: 44px; box-sizing: border-box; padding: 9px 0; color: #ffffff; text-decoration: none">Questions</a>
+<a href="#visit" style="min-height: 44px; box-sizing: border-box; padding: 9px 16px; border-radius: 3px; background: #ffffff; color: #15191b; font-weight: 700; text-decoration: none">Book a visit</a>
+</nav>
+</header>
+
+<div style="position: relative; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 18px clamp(20px, 3.2vw, 46px) 116px; display: flex; flex-wrap: wrap; align-items: end; gap: 20px 0">
+<h1 style="position: relative; z-index: 2; flex: 1 1 460px; min-width: 0; margin: 0; padding-bottom: 22px; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: clamp(82px, 10.6vw, 158px); line-height: 0.8; font-style: italic; font-weight: 800; letter-spacing: -0.035em">Your<br>next car<br>starts<br>here.</h1>
+<div style="flex: 1.35 1 520px; min-width: 0"><dc-import name="Car" kind="suv" paint="#f5f7f8" hint-size="100%,320px"></dc-import></div>
+</div>
+</section>
+
+<main>
+<section aria-labelledby="finder-title" style="position: relative; z-index: 3; max-width: 1348px; margin: -76px auto 0; box-sizing: border-box; padding: 0 clamp(12px, 2vw, 28px)">
+<div style="padding: 26px clamp(20px, 2.4vw, 34px) 30px; border-radius: 6px; background: #15191b; color: #ffffff; box-shadow: 0 18px 44px rgba(15, 20, 23, 0.3); display: flex; flex-wrap: wrap; align-items: end; gap: 24px 40px">
+<h2 id="finder-title" style="flex: 1 1 190px; margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 48px; line-height: 0.9; font-style: italic; font-weight: 800">Find your car</h2>
+<div role="group" aria-label="Car type" style="flex: 2 1 390px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ types }}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="flex: 1 1 82px; min-height: 54px; padding: 0 14px; border: 2px solid {{ t.line }}; border-radius: 4px; background: {{ t.bg }}; color: {{ t.ink }}; font-weight: 700">{{ t.label }}</button></sc-for>
+</div>
+<label for="budget" style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 10px; font-weight: 600"><span style="display: flex; justify-content: space-between; gap: 12px"><span>Highest price</span><strong style="font-size: 22px; line-height: 1.1">{{ budgetText }}</strong></span><input id="budget" type="range" min="600000" max="1500000" step="50000" value="{{ budget }}" onInput="{{ setBudget }}" onChange="{{ setBudget }}" style="width: 100%; min-height: 32px; margin: 0; accent-color: #f1b938"></label>
+<a href="#cars" style="flex: 1 1 170px; min-height: 56px; box-sizing: border-box; padding: 14px 20px; border-radius: 4px; background: #f1b938; color: #15191b; font-weight: 700; text-align: center; text-decoration: none">{{ countText }}</a>
+</div>
+</section>
+
+<section id="cars" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 88px clamp(20px, 3.2vw, 46px) 84px">
+<div style="padding-bottom: 28px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 30px"><h2 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: clamp(64px, 7vw, 104px); line-height: 0.85; font-style: italic; font-weight: 800; letter-spacing: -0.02em">Pick your ride</h2><strong role="status" style="font-size: 20px">{{ resultText }}</strong></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: 18px">
+<sc-for list="{{ results }}" as="v" hint-placeholder-count="8">
+<article style="position: relative; overflow: hidden; min-width: 0; border-radius: 6px; background: {{ v.tile }}; color: {{ v.ink }}; display: flex; flex-direction: column">
+<div aria-hidden="true" style="position: absolute; top: -10%; bottom: -10%; right: -8%; width: 38%; transform: skewX(-30deg); background: {{ v.band }}"></div>
+<div style="position: relative; padding: 24px 24px 0; display: flex; flex-direction: column"><span style="font-weight: 600">{{ v.type }}</span><h3 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 45px; line-height: 0.95; font-style: italic; font-weight: 800">{{ v.model }}</h3><span>{{ v.maker }}</span></div>
+<div style="position: relative; padding: 14px 18px 18px"><dc-import name="Car" kind="{{ v.kind }}" paint="{{ v.paint }}" hint-size="100%,130px"></dc-import></div>
+<div style="position: relative; margin: 0 12px 12px; padding: 14px 14px 14px 18px; border-radius: 4px; background: #ffffff; color: #15191b; display: flex; align-items: center; justify-content: space-between; gap: 10px"><strong style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 32px; line-height: 1">{{ v.price }}</strong><a href="#visit" onClick="{{ v.pick }}" aria-label="{{ v.linkLabel }}" style="min-height: 44px; box-sizing: border-box; padding: 9px 14px; border-radius: 3px; background: #15191b; color: #ffffff; font-weight: 700; white-space: nowrap; text-decoration: none">Book visit</a></div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="padding: 34px; border-radius: 6px; background: #eef1f2; display: flex; flex-direction: column; align-items: flex-start; gap: 14px"><h3 style="margin: 0; font-size: 26px">No cars match yet</h3><p style="margin: 0">Try a higher price or another type of car.</p><button type="button" onClick="{{ reset }}" style="min-height: 50px; padding: 0 20px; border: 0; border-radius: 4px; background: #15191b; color: #ffffff; font-weight: 700">Show all cars</button></div></sc-if>
+</section>
+
+<section id="check" style="position: relative; overflow: hidden; background: #a9000c; color: #ffffff">
+<div aria-hidden="true" style="position: absolute; top: -10%; bottom: -10%; right: -12%; width: 34%; transform: skewX(-30deg); background: #1f661a"></div>
+<div style="position: relative; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 82px clamp(20px, 3.2vw, 46px); display: flex; flex-wrap: wrap; align-items: center; gap: 38px 70px">
+<h2 style="flex: 1 1 400px; margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: clamp(64px, 7.4vw, 110px); line-height: 0.84; font-style: italic; font-weight: 800; letter-spacing: -0.02em">Bring your questions.</h2>
+<ul style="flex: 1.2 1 480px; box-sizing: border-box; max-width: 700px; margin: 0; padding: 28px 32px; border-radius: 6px; background: #ffffff; color: #15191b; list-style: none; display: flex; flex-direction: column; gap: 18px"><li><strong style="font-size: 23px">Can I see the OR and CR?</strong><br>Check that the engine and chassis numbers match.</li><li><strong style="font-size: 23px">Has anything been repaired?</strong><br>Ask what was done and if there are records.</li><li><strong style="font-size: 23px">Can I take a test drive?</strong><br>Ask what you need to bring before you visit.</li></ul>
+</div>
+</section>
+
+<section id="visit" style="background: #f1b938">
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 78px clamp(20px, 3.2vw, 46px); display: flex; flex-wrap: wrap; gap: 34px 70px">
+<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 24px"><h2 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: clamp(64px, 7.4vw, 110px); line-height: 0.84; font-style: italic; font-weight: 800; letter-spacing: -0.02em">See it in person.</h2><p style="margin: 0; font-size: 20px; font-weight: 500">[YOUR ADDRESS]<br>[YOUR OPENING HOURS]<br>[YOUR PHONE NUMBER]</p></div>
+<div style="flex: 1.2 1 480px; min-width: 0; box-sizing: border-box; padding: clamp(20px, 2.6vw, 36px); border-radius: 6px; background: #ffffff"><dc-import name="VisitForm" car="{{ car }}" accent="#a9000c" accent-ink="#ffffff" radius="4px" hint-size="100%,390px"></dc-import></div>
+</div>
+</section>
+</main>
+
+<footer style="background: #15191b; color: #ffffff"><div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 32px clamp(20px, 3.2vw, 46px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px"><img src="awtosure/awtosure-wordmark.png" alt="AwtoSure" width="1095" height="124" style="display: block; width: 230px; height: auto"><span>Example cars and prices. Drawings show the type of car, not the exact model.</span></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2880}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { type: 'All', budget: 1500000, car: '' };
+}
+renderVals() {
+const green = ['#1f661a', '#2c8424', '#ffffff'], red = ['#a9000c', '#d5000f', '#ffffff'], gold = ['#f1b938', '#ffd977', '#15191b'], silver = ['#d5dade', '#f3f5f6', '#15191b'];
+const raw = [
+['2019 Ford', 'Everest', 'SUV', 'suv', '#f5f7f8', 1180000, green], ['2020 Mazda', 'CX-5', 'SUV', 'suv', '#b01f2d', 1195000, silver], ['2021 Nissan', 'Terra', 'SUV', 'suv', '#49705a', 1420000, gold],
+['2021 Kia', 'Seltos', 'SUV', 'suv', '#f5f7f8', 890000, red], ['2020 Honda', 'BR-V', 'MPV', 'mpv', '#68757e', 798000, gold], ['2022 Honda', 'Civic RS', 'Sedan', 'sedan', '#f5f7f8', 1380000, red],
+['2022 Toyota', 'Rush', 'SUV', 'suv', '#2d6fa8', 945000, silver], ['2021 MG', 'ZS', 'SUV', 'suv', '#333c43', 650000, gold]
+];
+const { type, budget } = this.state;
+const peso = (n) => '₱' + n.toLocaleString('en-PH');
+const results = raw.filter((v) => (type === 'All' || v[2] === type) && v[5] <= budget).map(([maker, model, kindName, kind, paint, price, c]) => ({
+maker, model, type: kindName, kind, paint, price: peso(price), tile: c[0], band: c[1], ink: c[2],
+linkLabel: 'Book visit for ' + maker + ' ' + model,
+pick: () => this.setState({ car: maker + ' ' + model })
+}));
+const n = results.length;
+return {
+results, empty: n === 0, budget, budgetText: peso(budget), car: this.state.car,
+countText: n === 0 ? 'No matches' : 'Show ' + n + (n === 1 ? ' car' : ' cars'),
+resultText: n + (n === 1 ? ' car found' : ' cars found'),
+setBudget: (e) => this.setState({ budget: Number(e.target.value) }),
+reset: () => this.setState({ type: 'All', budget: 1500000 }),
+types: ['All', 'SUV', 'MPV', 'Sedan'].map((label) => ({ label, on: type === label, bg: type === label ? '#ffffff' : '#15191b', ink: type === label ? '#15191b' : '#ffffff', line: type === label ? '#ffffff' : '#7b858b', pick: () => this.setState({ type: label }) }))
+};
+}
+}
+</script>
+</body>
+</html>
